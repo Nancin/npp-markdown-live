@@ -332,7 +332,7 @@ void cmdReset() {
 }
 
 void cmdAbout() {
-    std::wstring text = L"Markdown Live 1.0\n\n";
+    std::wstring text = L"Markdown Live 1.0.1\n\n";
     text += tr(L"about", L"Markdown preview beside the editor: 50/50 layout, scroll sync and two-way double-click.");
     text += L"\n\nCtrl+Alt+M\nhttps://github.com/Nancin/npp-markdown-live";
     MessageBoxW(npp._nppHandle, text.c_str(), L"Markdown Live", MB_OK | MB_ICONINFORMATION);
@@ -749,6 +749,8 @@ void onPanelMessage(const std::wstring& cmd, const std::wstring& arg) {
         applyEdit(currentSci(), npp._nppHandle, splitTabs(arg), parentDir(currentDoc().path));
         // Podgląd odbiera fokus po puszczeniu przycisku myszy, więc oddajemy go edytorowi chwilę później.
         SetTimer(panel.hwnd(), T_FOCUS, 60, nullptr);
+    } else if (cmd == L"refresh") {
+        refresh(true);
     } else if (cmd == L"force") {
         forced[currentDoc().id] = 1;
         refresh(true);

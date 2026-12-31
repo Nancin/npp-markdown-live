@@ -243,7 +243,7 @@ void Panel::onControllerReady(ICoreWebView2Controller* ctl) {
         &tok);
 
     resize();
-    ctl->put_IsVisible(IsWindowVisible(hwnd_));
+    ctl->put_IsVisible(ownVisible());
     wv_->Navigate(L"https://mdlive.assets/shell.html");
 }
 
@@ -389,7 +389,7 @@ void Panel::setFullscreen(bool on, HWND owner) {
         HWND w = full_;
         full_ = nullptr;
         ctl_->put_ParentWindow(hwnd_);
-        ctl_->put_IsVisible(IsWindowVisible(hwnd_));
+        ctl_->put_IsVisible(ownVisible());
         resize();
         DestroyWindow(w);
         SetForegroundWindow(owner);

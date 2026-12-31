@@ -309,6 +309,7 @@
     $('emptyBtn').textContent = t('emptyButton');
     // Pasek powstaje dopiero z konfiguracji, bo dopiero ona niesie język Notepad++.
     if (langChanged) window.MdToolbar.build(post, t);
+    setTimeout(heal, 600);
     window.MdToolbar.update(c);
     window.MdExtras.config(c);
     marksDirty = true;
@@ -476,6 +477,16 @@
   });
 
   $('emptyBtn').addEventListener('click', () => post('force'));
+
+  // Pasek jest, a treści nie ma (render nie dotarł przy starcie Notepad++): prosimy wtyczkę o ponowne wyrenderowanie.
+  let healAt = 0;
+  function heal() {
+    if (content.childElementCount || !empty.hidden || performance.now() - healAt < 1000) return;
+    healAt = performance.now();
+    post('refresh');
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) heal(); });
+  window.addEventListener('focus', heal);
 
   window.MdExtras.init({
     post, t, md, content, sanitize, splitFrontMatter, escapeHtml, toast, glideTo, barHeight, loadMermaid,

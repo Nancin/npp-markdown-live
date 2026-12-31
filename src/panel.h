@@ -25,6 +25,8 @@ public:
     void mapDocFolder(const std::wstring& dir);
 
     bool ready() const { return ready_ && wv_; }
+    // Własna flaga widoczności panelu (IsWindowVisible zwraca FALSE, póki okno Notepad++ jest jeszcze ukryte przy starcie).
+    bool ownVisible() const { return hwnd_ && (GetWindowLongPtrW(hwnd_, GWL_STYLE) & WS_VISIBLE); }
 
     // Podgląd jako PDF (A4 lub Letter wg regionu Windows, bez daty i adresu na marginesach).
     void printToPdf(const std::wstring& path, std::function<void(bool ok)> done);
